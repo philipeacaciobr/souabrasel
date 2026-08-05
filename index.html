@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#006b3f">
+<title>Dashboard Sou Abrasel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<header class="topbar"><div class="wrap topbar-inner">
+  <a href="#topo" class="brand"><div class="brand-mark">sou</div><div><strong>Sou Abrasel</strong><span>Inteligência de base</span></div></a>
+  <div class="top-actions"><span id="syncBadge" class="sync-badge">Carregando dados...</span><button id="themeToggle" class="icon-btn" aria-label="Alternar tema">☾</button></div>
+</div></header>
+<main id="topo" class="wrap">
+<section class="hero"><div><span class="eyebrow">Dashboard executivo</span><h1>Movimentação da base Sou Abrasel</h1><p>Acompanhe associados ativos, inativos, entradas, saídas, saldo e distribuição regional em uma única visão.</p></div><button id="refreshButton" class="primary-btn">Atualizar agora</button></section>
+<section class="filters panel"><div class="filter"><label>Período</label><select id="periodFilter"><option value="12">Últimos 12 meses</option><option value="6">Últimos 6 meses</option><option value="3">Últimos 3 meses</option><option value="0">Todo o histórico</option></select></div><div class="filter"><label>UF</label><select id="ufFilter"><option value="">Todas</option></select></div><div class="filter grow"><label>Seccional / Regional</label><select id="srFilter"><option value="">Todas</option></select></div><button id="clearFilters" class="ghost-btn">Limpar filtros</button></section>
+<section class="kpis">
+ <article class="kpi"><span>Ativos atuais</span><strong id="kpiActive">0</strong><small id="kpiActiveShare">0% da base</small></article>
+ <article class="kpi"><span>Inativos acumulados</span><strong id="kpiInactive">0</strong><small id="kpiInactiveShare">0% da base</small></article>
+ <article class="kpi positive"><span>Entradas no período</span><strong id="kpiEntries">0</strong><small id="kpiEntryTrend">Comparativo indisponível</small></article>
+ <article class="kpi negative"><span>Saídas no período</span><strong id="kpiExits">0</strong><small id="kpiExitTrend">Comparativo indisponível</small></article>
+ <article class="kpi"><span>Saldo do período</span><strong id="kpiBalance">0</strong><small>Entradas menos saídas</small></article>
+ <article class="kpi"><span>Taxa de retenção</span><strong id="kpiRetention">0%</strong><small>Ativos sobre a base total</small></article>
+</section>
+<section class="grid two"><article class="panel chart-panel"><div class="panel-head"><div><span class="overline">Evolução</span><h2>Entradas e saídas por mês</h2></div></div><div class="chart-box"><canvas id="movementChart"></canvas></div></article><article class="panel chart-panel"><div class="panel-head"><div><span class="overline">Composição</span><h2>Status atual da base</h2></div></div><div class="chart-box small"><canvas id="statusChart"></canvas></div></article></section>
+<section class="grid two"><article class="panel chart-panel"><div class="panel-head"><div><span class="overline">Território</span><h2>Ativos por UF</h2></div></div><div class="chart-box"><canvas id="ufChart"></canvas></div></article><article class="panel"><div class="panel-head"><div><span class="overline">Desempenho</span><h2>Seccionais e regionais</h2></div><select id="rankingMetric"><option value="active">Mais ativos</option><option value="entries">Mais entradas</option><option value="exits">Mais saídas</option><option value="balance">Melhor saldo</option></select></div><div id="ranking" class="ranking"></div></article></section>
+<section class="grid three"><article class="panel quality"><span class="overline">Qualidade</span><h2>Cadastro e comunicação</h2><div class="quality-row"><span>Ativos com e-mail Sou Abrasel</span><strong id="souEmailCoverage">0%</strong></div><div class="progress"><i id="souEmailBar"></i></div><div class="quality-row"><span>Ativos com e-mail pessoal</span><strong id="personalEmailCoverage">0%</strong></div><div class="progress"><i id="personalEmailBar"></i></div></article><article class="panel insight"><span class="overline">Alerta inteligente</span><h2 id="insightTitle">Analisando...</h2><p id="insightText">Os dados serão avaliados após o carregamento.</p></article><article class="panel update"><span class="overline">Atualização</span><h2>Fonte de dados</h2><p id="lastUpdate">Aguardando...</p><small>O painel tenta atualizar automaticamente a cada 60 segundos.</small></article></section>
+<section class="panel table-panel"><div class="panel-head"><div><span class="overline">Movimentações</span><h2>Entradas e saídas recentes</h2></div><input id="searchInput" class="search" placeholder="Pesquisar nome, CNPJ, cidade ou S/R"></div><div class="table-wrap"><table><thead><tr><th>Data</th><th>Movimento</th><th>Estabelecimento</th><th>CNPJ</th><th>Localidade</th><th>S/R</th></tr></thead><tbody id="movementTable"></tbody></table></div><div class="table-footer"><span id="tableCount"></span><button id="loadMore" class="ghost-btn">Mostrar mais</button></div></section>
+</main>
+<footer><div class="wrap">Dashboard Sou Abrasel · Base gerencial</div></footer>
+<script src="js/script.js"></script>
+</body></html>
